@@ -13,10 +13,13 @@ RUN npm run build
 
 # --- backend ---
 FROM --platform=$BUILDPLATFORM golang:1.27-alpine@sha256:70bd7ddea8b6cbe5d6943cde279d6b67feb10cc924fb9100d1d8757c1575b280 AS backend
+# Build with the Go version that go.mod's toolchain line names (downloaded and checked
+# against the Go checksum database), not whichever one the pinned image happens to have.
+ENV GOTOOLCHAIN=auto
 ARG TARGETOS TARGETARCH TARGETVARIANT
 WORKDIR /src
 COPY backend/go.mod backend/go.sum ./
-RUN go mod download
+RUN go mod download && go version
 COPY backend/ ./
 RUN CGO_ENABLED=0 GOOS=$TARGETOS GOARCH=$TARGETARCH GOARM=${TARGETVARIANT#v} \
     go build -trimpath -ldflags="-s -w" -o /splitwiz .
