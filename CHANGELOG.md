@@ -5,6 +5,8 @@ What changed in each release of Splitwiz. Installs update to the newest release;
 
 ## Unreleased
 
+- Images are built with the Go version in `backend/go.mod` (now 1.27.5) instead of the
+  one in the build image, so a Go security fix reaches the image with the go.mod bump.
 - Go 1.27.5 and golang.org/x/net 0.64.0 (with x/crypto 0.60.0, x/sync 0.25.0, x/sys
   0.50.0 and x/text 0.44.0), which fix GO-2026-7037, GO-2026-7038, GO-2026-7039,
   GO-2026-7049, GO-2026-7051 and GO-2026-7052.
